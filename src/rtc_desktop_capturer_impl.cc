@@ -42,7 +42,7 @@ RTCDesktopCapturerImpl::RTCDesktopCapturerImpl(
 #ifdef WEBRTC_WIN
   options_.set_allow_directx_capturer(true);
 #endif
-#ifdef WEBRTC_LINUX
+#if defined(WEBRTC_LINUX) && defined(WEBRTC_USE_PIPEWIRE)
   if (type == kScreen) {
     options_.set_allow_pipewire(true);
   }
